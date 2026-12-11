@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-observability-lab"
+version = "0.1.0"
+description = "A small LangGraph incident triage agent instrumented with OpenTelemetry."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "langgraph>=0.2,<2",
+  "langchain-openai>=0.2,<2",
+  "openai>=1.50,<3",
+  "opentelemetry-api>=1.27,<2",
+  "opentelemetry-sdk>=1.27,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.27,<2",
+  "python-dotenv>=1.0,<2",
+]
+
+[project.scripts]
+triage = "incident_triage.cli:main"
+
+[project.optional-dependencies]
+test = ["hatchling>=1.26", "pytest>=8,<9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/incident_triage"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/incident_triage/data/incidents.json" = "incident_triage/data/incidents.json"

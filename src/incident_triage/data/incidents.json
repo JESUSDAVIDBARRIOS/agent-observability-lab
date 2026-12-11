@@ -1,0 +1,17 @@
+[
+  {
+    "id": "known-sev1",
+    "input": "Please triage INC-1042",
+    "expected": "INC-1042 is SEV-1 for checkout (status: active). Next: page the on-call and check service health."
+  },
+  {
+    "id": "known-sev2",
+    "input": "Can you triage incident INC-2077?",
+    "expected": "INC-2077 is SEV-2 for search (status: monitoring). Next: follow the service health runbook."
+  },
+  {
+    "id": "unknown-incident",
+    "input": "Look into INC-9999",
+    "expected": "INC-9999 is unknown for unknown (status: not_found). Next: follow the service health runbook."
+  }
+]
